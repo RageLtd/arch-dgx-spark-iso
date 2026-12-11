@@ -2,7 +2,8 @@
 # archiso profile for NVIDIA DGX Spark (GB10 Grace-Blackwell)
 
 iso_name="archlinux-dgx-spark"
-iso_label="ARCH_DGX_$(date --utc +%Y%m)"
+# Unique 16-character label per build, within Joliet's volume-ID limit.
+iso_label="ARCHDGX_$(printf '%08X' "$(date +%s)")"
 iso_publisher="Arch Linux DGX Spark <https://github.com/rageltd/arch-dgx-spark-iso>"
 iso_application="Arch Linux DGX Spark Live/Installer"
 iso_version="$(date --utc +%Y.%m.%d)"

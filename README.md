@@ -34,7 +34,11 @@ Write the ISO directly to a USB drive:
 sudo dd if=out/archlinux-dgx-spark-*.iso of=/dev/sdX bs=4M status=progress
 ```
 
-> **Note:** Ventoy is not supported. The archiso boot process uses UUID-based device discovery which is incompatible with Ventoy's loopback mounting.
+Ventoy is also supported with a current Ventoy release: copy the ISO to the
+Ventoy data partition and boot it normally. The image uses label-based
+discovery, which works with both a directly written USB drive and Ventoy's
+device-mapper target. Ventoy's ARM64 UEFI support is experimental and does not
+support Secure Boot, so Secure Boot must be disabled on the DGX Spark.
 
 ## Boot
 

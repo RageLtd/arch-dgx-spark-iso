@@ -126,7 +126,9 @@ build_iso() {
       # Bundle kernel packages into the live system so archinstall can find them.
       # airootfs/etc/pacman.conf points to /var/lib/dgx-spark-repo.
       LIVE_REPO="/build/airootfs/var/lib/dgx-spark-repo"
+      rm -rf "$LIVE_REPO"
       mkdir -p "$LIVE_REPO"
+      trap "rm -rf \"$LIVE_REPO\"" EXIT
       cp /build/pkgs/linux-dgx-spark-*.pkg.tar.* "$LIVE_REPO/"
       repo-add "$LIVE_REPO/dgx-spark.db.tar.gz" "$LIVE_REPO"/linux-dgx-spark-*.pkg.tar.*
 
@@ -136,9 +138,6 @@ build_iso() {
       mkdir -p "$WORK_DIR"
 
       mkarchiso -v -w "$WORK_DIR" -o /out /build
-
-      # Clean up bundled packages from the source tree
-      rm -rf "$LIVE_REPO"
 
       echo "==> ISO built successfully!"
       ls -lh /out/*.iso
